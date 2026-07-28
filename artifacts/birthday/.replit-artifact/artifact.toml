@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Birthday Website"
+version = "1.0.0"
+id = "artifacts/birthday"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23508
+
+[services.development]
+run = "pnpm --filter @workspace/birthday run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/birthday", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/birthday/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23508"
+BASE_PATH = "/"

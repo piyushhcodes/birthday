@@ -1,0 +1,442 @@
+# MASTER PROMPT
+
+Create a **premium mobile-first interactive birthday website**. This website is ONLY for mobile devices (responsive, full-screen, touch optimized). The experience should feel like opening a magical birthday present rather than browsing a website.
+
+## Theme
+
+The entire website should be inspired by **Hello Kitty, strawberries, baby pink aesthetics, bows, pastel colors, hearts, sparkles, cute kittens, flowers, ribbons, and dreamy animations.**
+
+Color palette:
+
+* Baby Pink (#FFD6E8)
+* Soft Pink (#F8BBD9)
+* Strawberry Red (#FF4D6D)
+* Cream White (#FFF8F8)
+* Light Peach
+* Soft Green for strawberry leaves
+
+Everything should feel soft, magical, adorable, and elegant.
+
+No dark colors.
+
+No masculine design.
+
+Every corner should have tiny decorative elements like strawberries, bows, hearts, stars, sparkles, flowers, tiny clouds, and kittens.
+
+Use premium animations similar to Apple's product websites.
+
+Fonts:
+
+* Heading: Pacifico / Dancing Script / Cute handwritten font
+* Paragraphs: Poppins
+* Buttons: Rounded cute style
+
+Every animation should be smooth, slow, premium, and satisfying.
+
+Use GSAP, Framer Motion, Lottie, CSS animations, canvas particles, confetti, and buttery smooth scrolling wherever appropriate.
+
+---
+
+# LOADING EXPERIENCE
+
+Instead of a spinner:
+
+Display a pink gift box.
+
+Hello Kitty walks beside it.
+
+Text:
+
+"Preparing your surprise..."
+
+Floating strawberries.
+
+Floating hearts.
+
+Loading percentage.
+
+After loading reaches 100%, fade into the gift opening scene.
+
+---
+
+# GIFT OPENING SCENE
+
+The entire screen becomes one giant wrapped birthday gift.
+
+Large satin ribbon.
+
+Cute bow.
+
+Pink wrapping paper with strawberry pattern.
+
+The gift occupies the whole screen.
+
+Nothing else should be visible.
+
+When the ribbon is tapped:
+
+The ribbon unties with realistic cloth animation.
+
+Gift paper unfolds.
+
+Top half of the gift slides upward.
+
+Bottom half slides downward.
+
+Particles explode.
+
+Sparkles appear.
+
+Camera slightly zooms in.
+
+Reveal a beautiful birthday scene.
+
+---
+
+# BIRTHDAY CAKE
+
+Center of the screen:
+
+A huge adorable strawberry birthday cake.
+
+Hello Kitty decorations.
+
+Fresh strawberries.
+
+Pink frosting.
+
+Cute candles.
+
+Small glowing flame animation.
+
+Soft floating hearts.
+
+Cute kittens watching beside the cake.
+
+Music becomes slightly louder.
+
+Under the cake:
+
+A large rounded button.
+
+Text:
+
+"Blow the Candles"
+
+When pressed:
+
+Candles extinguish one by one.
+
+Smoke animation.
+
+Audience cheering.
+
+Confetti.
+
+Happy birthday music.
+
+---
+
+# CUT THE CAKE
+
+Hello Kitty appears beside the cake.
+
+Speech bubble:
+
+"Yayy!! Now cut the cake with your finger! 🍓"
+
+Disable scrolling.
+
+Enable swipe interaction.
+
+When the user drags their finger across the cake:
+
+A slicing animation follows the finger.
+
+The cake separates into two realistic halves.
+
+Cream filling appears.
+
+Sparkles.
+
+Cute celebration sound.
+
+Immediately trigger:
+
+Fireworks.
+
+Confetti.
+
+Cute kittens dancing.
+
+Floating balloons.
+
+Hearts everywhere.
+
+Tiny strawberries falling from the top.
+
+After celebration ends:
+
+Show a cute rounded button.
+
+Text:
+
+"Continue"
+
+---
+
+# MAIN PAGE
+
+The entire website should now reveal itself.
+
+Navigation bar at the bottom.
+
+Rounded glassmorphism style.
+
+Cute strawberry icons.
+
+Menu:
+
+🏠 Home
+
+🎬 Surprise Edits
+
+💌 Promise
+
+🌍 Distance
+
+🎮 Fun
+
+❤️ Forever
+
+---
+
+# HOME SECTION
+
+Split layout.
+
+LEFT:
+
+Display a large decorative frame.
+
+I will replace this with:
+
+video1.mp4
+
+Autoplay.
+
+Muted initially.
+
+Loop.
+
+Rounded corners.
+
+Soft glow.
+
+Pink frame with strawberries.
+
+RIGHT:
+
+Large heading:
+
+"Eepyy Birthdayy Princessss 🍓🎀"
+
+Below this:
+
+Leave a placeholder for a long emotional love letter that fills most of the screen. The layout should be optimized for reading on a phone with elegant spacing, soft backgrounds, and subtle animated sparkles around the text. Style it like a handwritten letter inside a cute diary page.
+
+---
+
+# SURPRISE EDITS
+
+Each edit should appear as a wrapped gift.
+
+Ribbon animation.
+
+Gift tag.
+
+Cute shadows.
+
+When tapped:
+
+Gift opens.
+
+Video expands smoothly.
+
+Play video.
+
+After finishing:
+
+Show floating hearts.
+
+Display:
+
+"More surprises are waiting..."
+
+I will replace the videos with my own.
+
+---
+
+# PROMISE SECTION
+
+Create a magical room with floating envelopes.
+
+Each envelope contains one promise.
+
+Examples:
+
+"I promise to always make time for you."
+
+"I promise to protect your smile."
+
+"I promise to never stop choosing you."
+
+"I promise to celebrate every little victory with you."
+
+"I promise to support your dreams."
+
+"I promise to always respect you."
+
+"I promise to stay honest."
+
+"I promise to make ordinary days feel special."
+
+"I promise to keep learning how to love you better."
+
+"I promise to hold your hand through every season of life."
+
+When opened:
+
+Envelope unfolds.
+
+Letter slides out.
+
+Soft paper animation.
+
+---
+
+# DISTANCE SECTION
+
+Theme:
+
+Two tiny illustrated cities connected by a glowing dotted path.
+
+Location A:
+
+Aurangabad, Maharashtra
+
+Location B:
+
+Ahmedabad, Gujarat
+
+Calculate and display the approximate distance between them in kilometers.
+
+Animate a little pink heart traveling along the path.
+
+Display:
+
+"Different cities."
+
+"One heart."
+
+"One forever."
+
+Also display:
+
+"No matter how many kilometers separate us today, you're always the closest person to my heart."
+
+Include a live timer showing how long we've been together, with an easy placeholder where I can enter our anniversary date.
+
+---
+
+# FUN SECTION
+
+Include several cute touch-friendly mini-games:
+
+🍓 Catch the Strawberries
+Catch falling strawberries in a Hello Kitty basket.
+
+🐱 Find Hello Kitty
+Tap the correct Hello Kitty hiding among cute characters.
+
+💖 Heart Collector
+Collect floating hearts before time runs out.
+
+🎀 Dress Up Kitty
+Drag bows and accessories onto Hello Kitty.
+
+🧩 Memory Match
+Flip cards featuring strawberries, bows, kittens, cakes, and hearts.
+
+Award cute stickers after each game.
+
+---
+
+# SECRET SURPRISES
+
+Hide delightful Easter eggs throughout the site.
+
+Examples:
+
+Tap Hello Kitty five times → secret message.
+
+Tap a strawberry → tiny kiss animation.
+
+Long-press a bow → floating hearts.
+
+Swipe down at the top → hidden love note.
+
+Tap the moon → star shower.
+
+---
+
+# FINAL SECTION
+
+Night sky.
+
+Stars.
+
+Moon.
+
+Floating lanterns.
+
+Cute kittens sleeping.
+
+Music becomes softer.
+
+Display:
+
+"I know I couldn't be beside you today."
+
+"But every pixel on this website was made while thinking about you."
+
+"I hope this little world reminds you how deeply you're loved."
+
+"Happy Birthday, Princess."
+
+"With all my love, always."
+
+Display a glowing heart.
+
+When tapped:
+
+Thousands of tiny hearts float upward.
+
+Fade into a beautiful ending screen with gentle sparkles and a final "I love you."
+
+---
+
+# TECHNICAL REQUIREMENTS
+
+* Mobile-first only
+* Smooth 60 FPS animations
+* Optimized performance
+* PWA compatible
+* Touch gestures
+* Lazy loading for videos
+* Easy placeholders for replacing videos, images, music, and text
+* No placeholder branding
+* Production-ready code
+* Accessible controls
+* Soft sound effects with user controls for music
+* Consistent Hello Kitty × Strawberry aesthetic from start to finish
