@@ -91,31 +91,73 @@ export const HomeSection = () => {
         <motion.div className="absolute -bottom-2 -right-2 text-[#FF4D6D]" animate={{ rotate: -360 }} transition={{ duration: 10, repeat: Infinity, ease: "linear" }}>✨</motion.div>
         
         <div className="font-display text-xl text-[#FF4D6D] leading-[32px] pt-1">
-          <p className="mb-4">My Dearest Princess,</p>
-          
+          <p className="mb-4">Happy Birthday, Gullu. ❤️</p>
+
           <p className="mb-4">
-            Happy birthday to the girl who brings so much magic into my world. I wish I could be right there beside you today, to see your smile and hold your hand.
+            I don't even know where to start because no matter how many words I write, they'll never be enough to explain what you mean to me.
           </p>
-          
+
           <p className="mb-4">
-            Every moment with you feels like stepping into a beautiful dream. You have this incredible way of making everything brighter, warmer, and endlessly cute.
+            Before you came into my life, I never imagined someone could become such a huge part of my every single day. But now, somehow, everything reminds me of you. Every little thing makes me think, "I wish Gullu was here."
           </p>
-          
+
           <p className="mb-4">
-            Even though we're apart today, I wanted to create a little world just for you. A place where you can feel how much you mean to me, filled with all the things you love.
+            I'm honestly so obsessed with you. Not in the way people casually say it, but in the way where I genuinely care about every little thing about you. I wonder if you've eaten properly. I hope you're drinking enough water. I worry when you're tired. I smile when you're happy. Your happiness somehow became my happiness without me even realizing it.
           </p>
-          
+
           <p className="mb-4">
-            I hope your day is as sweet as strawberries, as bright as sparkles, and as perfect as you are. I'm counting down the days until I can celebrate with you in person.
+            One of my favorite things about you is how adorably clumsy you are. Every time I think about it, it makes me smile. It also makes me want to be the one who takes care of you forever. I want to remind you to eat when you forget. I want to make sure you get enough rest. I want to hold your hand while we walk together. I want to be there for every little moment, whether it's your happiest day or your hardest one.
           </p>
-          
+
           <p className="mb-4">
-            Keep smiling that gorgeous smile. I love you more than words or pixels could ever say.
+            The hardest part is knowing that today, on your birthday, I can't be there beside you. If I could, I'd probably be the happiest person in the world just watching you smile while cutting your birthday cake. Distance really sucks sometimes.
           </p>
-          
+
+          <p className="mb-4">
+            I know this website can't replace my presence, but I hope every little animation, every surprise, every photo, every video, and every word here reminds you of just one thing—you are deeply, deeply loved.
+          </p>
+
+          <p className="mb-4">
+            Thank you for being patient with me. Thank you for making ordinary days feel exciting. Thank you for laughing with me, teasing me, caring about me, and simply being you.
+          </p>
+
+          <p className="mb-4">
+            Sometimes I catch myself imagining our future together. I imagine celebrating your birthdays in person. I imagine decorating our home, making you laugh over the smallest things, taking care of you when you're sick, annoying you just enough to make you roll your eyes, and growing old together with thousands of little memories that we'll create one day.
+          </p>
+
+          <p className="mb-4">I don't want a perfect love story. I just want ours.</p>
+
+          <p className="mb-4">I want to keep choosing you, every single day.</p>
+
+          <p className="mb-4">
+            I want to support your dreams, celebrate your victories, wipe away your tears when life gets difficult, and remind you every day how beautiful you are—not just on the outside, but because of the person you are.
+          </p>
+
+          <p className="mb-2">You're my safe place.</p>
+          <p className="mb-2">My favorite notification.</p>
+          <p className="mb-2">My biggest comfort.</p>
+          <p className="mb-2">My cutest girl.</p>
+          <p className="mb-4">My Gullu.</p>
+
+          <p className="mb-4">
+            I hope this birthday brings you as much happiness as you've brought into my life. You deserve every smile, every flower, every hug, every dream, and every beautiful thing this world has to offer.
+          </p>
+
+          <p className="mb-4">
+            And if there's one wish I have today, it's that one day I'll get to celebrate your birthday standing right beside you instead of through a screen.
+          </p>
+
+          <p className="mb-4">
+            Until then, please keep this little website close to your heart. Every single part of it was made while thinking about you.
+          </p>
+
+          <p className="mb-4">Happy Birthday once again, my beautiful Gullu.</p>
+
+          <p className="mb-4">I love you more than words could ever explain.</p>
+
           <p className="text-right mt-8">
             Forever yours, <br/>
-            <span className="text-2xl mt-2 inline-block">❤️</span>
+            <span className="font-display text-2xl mt-2 inline-block">Pizu ❤️</span>
           </p>
         </div>
       </motion.div>
