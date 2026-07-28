@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { triggerSideConfetti } from '../components/Confetti';
 import { FloatingHearts } from '../components/FloatingHearts';
@@ -6,163 +6,231 @@ import { FloatingHearts } from '../components/FloatingHearts';
 export const CakeCutScene = ({ onComplete }: { onComplete: () => void }) => {
   const [isCut, setIsCut] = useState(false);
   const [showContinue, setShowContinue] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  
-  const handleDrag = (event: any, info: any) => {
-    if (!isCut && info.offset.x > 100) {
-      setIsCut(true);
-      triggerSideConfetti();
-      setTimeout(() => setShowContinue(true), 2500);
+  const [cutLineX, setCutLineX] = useState<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const startXRef = useRef<number>(0);
+  const startYRef = useRef<number>(0);
+  const cakeRef = useRef<HTMLDivElement>(null);
+
+  const handlePointerDown = useCallback((e: React.PointerEvent | React.TouchEvent) => {
+    if (isCut) return;
+    const clientX = 'touches' in e ? e.touches[0].clientX : (e as React.PointerEvent).clientX;
+    const clientY = 'touches' in e ? e.touches[0].clientY : (e as React.PointerEvent).clientY;
+    startXRef.current = clientX;
+    startYRef.current = clientY;
+    setIsDragging(true);
+  }, [isCut]);
+
+  const handlePointerMove = useCallback((e: React.PointerEvent | React.TouchEvent) => {
+    if (!isDragging || isCut) return;
+    const clientX = 'touches' in e ? e.touches[0].clientX : (e as React.PointerEvent).clientX;
+    const rect = cakeRef.current?.getBoundingClientRect();
+    if (rect) {
+      const relX = ((clientX - rect.left) / rect.width) * 100;
+      setCutLineX(Math.max(5, Math.min(95, relX)));
     }
-  };
+  }, [isDragging, isCut]);
+
+  const handlePointerUp = useCallback((e: React.PointerEvent | React.TouchEvent) => {
+    if (!isDragging || isCut) return;
+    const clientX = 'changedTouches' in e ? e.changedTouches[0].clientX : (e as React.PointerEvent).clientX;
+    const dx = clientX - startXRef.current;
+    setIsDragging(false);
+
+    // Trigger cut if swiped at least 50px horizontally
+    if (Math.abs(dx) > 50) {
+      setIsCut(true);
+      setCutLineX(null);
+      triggerSideConfetti();
+      setTimeout(() => setShowContinue(true), 2800);
+    } else {
+      setCutLineX(null);
+    }
+  }, [isDragging, isCut]);
 
   return (
-    <motion.div 
-      className="fixed inset-0 bg-[#FFF8F8] flex flex-col items-center justify-center overflow-hidden z-20 touch-none"
+    <motion.div
+      className="fixed inset-0 bg-[#FFF8F8] flex flex-col items-center justify-center overflow-hidden z-20"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8 }}
-      ref={containerRef}
     >
-      <FloatingHearts count={25} />
+      <FloatingHearts count={20} />
 
+      {/* Instruction */}
       <AnimatePresence>
         {!isCut && (
-          <motion.div 
-            className="absolute top-20 text-2xl font-display text-[#FF4D6D] drop-shadow-md z-40 text-center px-4"
-            animate={{ opacity: [0.5, 1, 0.5] }}
+          <motion.div
+            className="absolute top-16 z-40 text-center px-6"
+            animate={{ opacity: [0.6, 1, 0.6] }}
             transition={{ duration: 2, repeat: Infinity }}
             exit={{ opacity: 0 }}
           >
-            Swipe across the cake to cut it!
+            <p className="text-2xl font-display text-[#FF4D6D] drop-shadow-sm">
+              Swipe across the cake ✂️
+            </p>
+            <p className="text-sm font-sans text-[#FF4D6D]/70 mt-1">
+              Drag your finger left → right
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Birthday Cake Container (Interactive) */}
-      <div className="relative w-64 h-72 z-20 flex flex-col items-center justify-end">
-        
-        {/* Left Half */}
-        <motion.div 
-          className="absolute left-0 w-32 h-full overflow-hidden flex flex-col justify-end items-end z-20"
-          animate={isCut ? { x: -80, opacity: 0.8 } : { x: 0 }}
-          transition={{ duration: 1.5, ease: "easeInOut" }}
+      {/* Cake with touch zone */}
+      <div
+        ref={cakeRef}
+        className="relative w-72 h-80 z-20 select-none"
+        style={{ touchAction: 'none' }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        onTouchStart={handlePointerDown}
+        onTouchMove={handlePointerMove}
+        onTouchEnd={handlePointerUp}
+      >
+        {/* Swipe cut line indicator */}
+        <AnimatePresence>
+          {cutLineX !== null && !isCut && (
+            <motion.div
+              className="absolute top-0 bottom-0 w-1 z-50 pointer-events-none rounded-full"
+              style={{
+                left: `${cutLineX}%`,
+                background: 'linear-gradient(to bottom, transparent, #FF4D6D, #FF4D6D, transparent)',
+                boxShadow: '0 0 12px 4px rgba(255,77,109,0.5)',
+              }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            />
+          )}
+        </AnimatePresence>
+
+        {/* Left cake half */}
+        <motion.div
+          className="absolute left-0 top-0 w-36 h-full overflow-hidden flex flex-col justify-end items-end z-20"
+          animate={isCut ? { x: -90, rotate: -3 } : { x: 0, rotate: 0 }}
+          transition={{ duration: 1.4, ease: 'easeInOut' }}
         >
-          {/* Inner Cake Filling reveal via background layer behind it, or just slide apart */}
-          <div className="w-64 h-full relative right-[-128px] flex flex-col justify-end items-center">
-            {/* Top Tier */}
+          <div className="w-72 h-full relative right-[-144px] flex flex-col justify-end items-center">
+            {/* Top tier */}
             <div className="w-40 h-16 bg-[#F8BBD9] rounded-[20px] border-4 border-[#FFD6E8] relative z-20 shadow-md">
-              <div className="absolute top-0 w-full flex">
-                <div className="w-8 h-6 bg-white rounded-b-full"></div>
-                <div className="w-10 h-8 bg-white rounded-b-full"></div>
-                <div className="w-8 h-5 bg-white rounded-b-full"></div>
-                <div className="w-14 h-7 bg-white rounded-b-full"></div>
+              <div className="absolute top-0 w-full flex overflow-hidden rounded-t-[16px]">
+                <div className="w-8 h-6 bg-white rounded-b-full flex-shrink-0"></div>
+                <div className="w-10 h-8 bg-white rounded-b-full flex-shrink-0"></div>
+                <div className="w-8 h-5 bg-white rounded-b-full flex-shrink-0"></div>
+                <div className="w-14 h-7 bg-white rounded-b-full flex-shrink-0"></div>
+              </div>
+              <div className="absolute top-2 left-2 text-lg">🍓</div>
+            </div>
+            {/* Middle tier */}
+            <div className="w-52 h-20 bg-[#FFD6E8] rounded-[20px] border-4 border-white relative z-10 -mt-4 shadow-md flex items-center justify-center">
+              <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center border-2 border-[#FF4D6D]">
+                <span className="text-xl">🐱</span>
               </div>
             </div>
-            {/* Middle Tier */}
-            <div className="w-52 h-20 bg-[#FFD6E8] rounded-[20px] border-4 border-white relative z-10 -mt-4 shadow-md flex items-center justify-center">
-               <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center border-2 border-[#FF4D6D]">
-                 <span className="text-xl">🐱</span>
-               </div>
-            </div>
-            {/* Bottom Tier */}
-            <div className="w-64 h-24 bg-[#F8BBD9] rounded-[20px] border-4 border-[#FFD6E8] relative z-0 -mt-4 shadow-md flex items-center justify-center overflow-hidden">
-               <div className="w-4 h-4 rounded-full bg-[#FF4D6D] mx-2"></div>
-               <div className="w-4 h-4 rounded-full bg-[#FF4D6D] mx-2"></div>
-               <div className="w-4 h-4 rounded-full bg-[#FF4D6D] mx-2"></div>
-               <div className="w-4 h-4 rounded-full bg-[#FF4D6D] mx-2"></div>
+            {/* Bottom tier */}
+            <div className="w-64 h-24 bg-[#F8BBD9] rounded-[20px] border-4 border-[#FFD6E8] relative z-0 -mt-4 shadow-md flex items-center justify-around px-4">
+              <div className="w-4 h-4 rounded-full bg-[#FF4D6D]"></div>
+              <div className="w-4 h-4 rounded-full bg-[#FF4D6D]"></div>
+              <div className="w-4 h-4 rounded-full bg-[#FF4D6D]"></div>
             </div>
           </div>
         </motion.div>
 
-        {/* Right Half */}
-        <motion.div 
-          className="absolute right-0 w-32 h-full overflow-hidden flex flex-col justify-end items-start z-20"
-          animate={isCut ? { x: 80, opacity: 0.8 } : { x: 0 }}
-          transition={{ duration: 1.5, ease: "easeInOut" }}
+        {/* Right cake half */}
+        <motion.div
+          className="absolute right-0 top-0 w-36 h-full overflow-hidden flex flex-col justify-end items-start z-20"
+          animate={isCut ? { x: 90, rotate: 3 } : { x: 0, rotate: 0 }}
+          transition={{ duration: 1.4, ease: 'easeInOut' }}
         >
-          <div className="w-64 h-full relative left-[-128px] flex flex-col justify-end items-center">
-            {/* Top Tier */}
+          <div className="w-72 h-full relative left-[-144px] flex flex-col justify-end items-center">
+            {/* Top tier */}
             <div className="w-40 h-16 bg-[#F8BBD9] rounded-[20px] border-4 border-[#FFD6E8] relative z-20 shadow-md">
-              <div className="absolute top-0 w-full flex">
-                <div className="w-8 h-6 bg-white rounded-b-full"></div>
-                <div className="w-10 h-8 bg-white rounded-b-full"></div>
-                <div className="w-8 h-5 bg-white rounded-b-full"></div>
-                <div className="w-14 h-7 bg-white rounded-b-full"></div>
+              <div className="absolute top-0 w-full flex overflow-hidden rounded-t-[16px]">
+                <div className="w-8 h-6 bg-white rounded-b-full flex-shrink-0"></div>
+                <div className="w-10 h-8 bg-white rounded-b-full flex-shrink-0"></div>
+                <div className="w-8 h-5 bg-white rounded-b-full flex-shrink-0"></div>
+                <div className="w-14 h-7 bg-white rounded-b-full flex-shrink-0"></div>
+              </div>
+              <div className="absolute top-2 right-2 text-lg">🍓</div>
+            </div>
+            {/* Middle tier */}
+            <div className="w-52 h-20 bg-[#FFD6E8] rounded-[20px] border-4 border-white relative z-10 -mt-4 shadow-md flex items-center justify-center">
+              <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center border-2 border-[#FF4D6D]">
+                <span className="text-xl">🐱</span>
               </div>
             </div>
-            {/* Middle Tier */}
-            <div className="w-52 h-20 bg-[#FFD6E8] rounded-[20px] border-4 border-white relative z-10 -mt-4 shadow-md flex items-center justify-center">
-               <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center border-2 border-[#FF4D6D]">
-                 <span className="text-xl">🐱</span>
-               </div>
-            </div>
-            {/* Bottom Tier */}
-            <div className="w-64 h-24 bg-[#F8BBD9] rounded-[20px] border-4 border-[#FFD6E8] relative z-0 -mt-4 shadow-md flex items-center justify-center overflow-hidden">
-               <div className="w-4 h-4 rounded-full bg-[#FF4D6D] mx-2"></div>
-               <div className="w-4 h-4 rounded-full bg-[#FF4D6D] mx-2"></div>
-               <div className="w-4 h-4 rounded-full bg-[#FF4D6D] mx-2"></div>
-               <div className="w-4 h-4 rounded-full bg-[#FF4D6D] mx-2"></div>
+            {/* Bottom tier */}
+            <div className="w-64 h-24 bg-[#F8BBD9] rounded-[20px] border-4 border-[#FFD6E8] relative z-0 -mt-4 shadow-md flex items-center justify-around px-4">
+              <div className="w-4 h-4 rounded-full bg-[#FF4D6D]"></div>
+              <div className="w-4 h-4 rounded-full bg-[#FF4D6D]"></div>
+              <div className="w-4 h-4 rounded-full bg-[#FF4D6D]"></div>
             </div>
           </div>
         </motion.div>
 
-        {/* Drag Target Overlay */}
-        {!isCut && (
-          <motion.div 
-            className="absolute inset-0 z-50 flex items-center"
-            drag="x"
-            dragConstraints={{ left: 0, right: 200 }}
-            dragElastic={0}
-            dragMomentum={false}
-            onDrag={handleDrag}
-          >
-            <motion.div 
-              className="w-16 h-16 rounded-full bg-white/50 backdrop-blur-sm border-2 border-[#FF4D6D] flex items-center justify-center shadow-lg -ml-8"
-              animate={{ x: [0, 10, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
+        {/* Cream filling revealed after cut */}
+        <AnimatePresence>
+          {isCut && (
+            <motion.div
+              className="absolute inset-x-1/4 top-8 bottom-8 z-10 flex flex-col items-center justify-center gap-1 pointer-events-none"
+              initial={{ opacity: 0, scaleX: 0 }}
+              animate={{ opacity: 1, scaleX: 1 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
             >
-              👉
+              <div className="w-full h-6 bg-white rounded"></div>
+              <div className="w-full h-6 bg-[#FFD6E8] rounded"></div>
+              <div className="w-full h-6 bg-white rounded"></div>
+              <div className="text-2xl">🍓</div>
             </motion.div>
-          </motion.div>
-        )}
+          )}
+        </AnimatePresence>
 
         {/* Plate */}
-        <div className="w-72 h-8 bg-gray-100 rounded-full border-b-4 border-gray-300 z-10 shadow-xl absolute bottom-0"></div>
-        
-        {/* Inside filling reveal */}
-        <motion.div 
-          className="absolute bottom-4 w-16 h-32 bg-[#FFD6E8] z-10 flex flex-col items-center justify-center overflow-hidden opacity-0"
-          animate={isCut ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-        >
-          <div className="w-full h-8 bg-[#FF4D6D] mb-2"></div>
-          <div className="w-full h-8 bg-[#FF4D6D] mb-2"></div>
-          <div className="text-xl">🍓</div>
-        </motion.div>
-
+        <div className="w-80 h-8 bg-gray-100 rounded-full border-b-4 border-gray-300 absolute -bottom-4 left-1/2 -translate-x-1/2 z-0 shadow-xl"></div>
       </div>
 
-      {/* Balloons */}
+      {/* Swipe arrow hint when not yet cut */}
+      {!isCut && (
+        <motion.div
+          className="mt-8 text-4xl pointer-events-none"
+          animate={{ x: [0, 40, 0] }}
+          transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          👉
+        </motion.div>
+      )}
+
+      {/* Celebration elements */}
       <AnimatePresence>
         {isCut && (
           <>
-            <motion.div className="absolute bottom-0 left-10 text-6xl z-0" initial={{ y: '100vh' }} animate={{ y: '-100vh' }} transition={{ duration: 6, ease: "linear" }}>🎈</motion.div>
-            <motion.div className="absolute bottom-0 right-20 text-6xl z-0" initial={{ y: '100vh' }} animate={{ y: '-100vh' }} transition={{ duration: 5, ease: "linear", delay: 0.5 }}>🎈</motion.div>
-            <motion.div className="absolute bottom-0 left-32 text-6xl z-0" initial={{ y: '100vh' }} animate={{ y: '-100vh' }} transition={{ duration: 7, ease: "linear", delay: 0.2 }}>🎈</motion.div>
+            <motion.div className="absolute bottom-0 left-8 text-6xl z-0 pointer-events-none" initial={{ y: '100vh' }} animate={{ y: '-110vh' }} transition={{ duration: 5, ease: 'linear' }}>🎈</motion.div>
+            <motion.div className="absolute bottom-0 right-16 text-6xl z-0 pointer-events-none" initial={{ y: '100vh' }} animate={{ y: '-110vh' }} transition={{ duration: 6, ease: 'linear', delay: 0.4 }}>🎀</motion.div>
+            <motion.div className="absolute bottom-0 left-1/2 text-6xl z-0 pointer-events-none" initial={{ y: '100vh' }} animate={{ y: '-110vh' }} transition={{ duration: 5.5, ease: 'linear', delay: 0.8 }}>🎈</motion.div>
+            <motion.div
+              className="absolute top-24 text-3xl font-display text-[#FF4D6D] z-40 text-center pointer-events-none"
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, type: 'spring', delay: 0.4 }}
+            >
+              Yayyyy! 🎉✨
+            </motion.div>
           </>
         )}
       </AnimatePresence>
 
-      <div className="absolute bottom-20 z-50">
+      {/* Continue button */}
+      <div className="absolute bottom-16 z-50">
         <AnimatePresence>
           {showContinue && (
-            <motion.button 
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="px-8 py-4 bg-[#FF4D6D] text-white font-sans text-xl rounded-full shadow-lg border-2 border-white"
-              whileHover={{ scale: 1.05 }}
+            <motion.button
+              initial={{ opacity: 0, scale: 0.8, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.5, type: 'spring' }}
+              className="px-10 py-4 bg-[#FF4D6D] text-white font-sans text-xl rounded-full shadow-xl border-2 border-white"
               whileTap={{ scale: 0.95 }}
               onClick={onComplete}
             >
@@ -171,7 +239,6 @@ export const CakeCutScene = ({ onComplete }: { onComplete: () => void }) => {
           )}
         </AnimatePresence>
       </div>
-
     </motion.div>
   );
 };
