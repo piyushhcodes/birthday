@@ -1,12 +1,11 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import edit1 from '@assets/edit1_1785256255232.mp4';
+import edit2 from '@assets/edit2_1785256260265.mp4';
+import edit3 from '@assets/edit3_1785256265389.mp4';
+import edit4 from '@assets/edit4_1785256270515.mp4';
 
-const videoSrcs = [
-  '/attached_assets/edit1_1785256255232.mp4',
-  '/attached_assets/edit2_1785256260265.mp4',
-  '/attached_assets/edit3_1785256265389.mp4',
-  '/attached_assets/edit4_1785256270515.mp4',
-];
+const videoSrcs = [edit1, edit2, edit3, edit4];
 
 const GiftCard = ({ index, label }: { index: number; label: string }) => {
   const [isOpen, setIsOpen] = useState(false);

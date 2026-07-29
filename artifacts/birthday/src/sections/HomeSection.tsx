@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useAnimation } from 'framer-motion';
 import { FloatingHearts } from '../components/FloatingHearts';
+import video1 from '@assets/video1_1785256220524.mp4';
 
 export const HomeSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -53,7 +54,7 @@ export const HomeSection = () => {
         <div className="absolute -bottom-3 -right-3 text-3xl">🎀</div>
         <div className="w-full h-full bg-black rounded-2xl overflow-hidden border-4 border-white shadow-inner relative">
           <video
-            src="/attached_assets/video1_1785256220524.mp4"
+            src={video1}
             autoPlay
             muted
             loop
