@@ -51,15 +51,15 @@ export const HomeSection = () => {
       <div className="w-full aspect-[4/5] max-w-[320px] rounded-3xl p-3 bg-gradient-to-br from-[#FFD6E8] to-[#F8BBD9] shadow-lg relative mb-8 mt-4 z-10 pointer-events-auto">
         <div className="absolute -top-3 -left-3 text-3xl">🍓</div>
         <div className="absolute -bottom-3 -right-3 text-3xl">🎀</div>
-        <div className="w-full h-full bg-white rounded-2xl overflow-hidden flex flex-col items-center justify-center border-4 border-white shadow-inner relative">
-          {/* Replace with: <video src="video1.mp4" autoPlay muted loop playsInline className="w-full h-full object-cover" /> */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FFF8F8] to-[#FFD6E8] flex flex-col items-center justify-center p-6 text-center">
-             <div className="w-16 h-16 bg-[#FF4D6D] rounded-full flex items-center justify-center mb-4 opacity-20">
-               <span className="text-3xl text-white">🎬</span>
-             </div>
-             <p className="font-display text-2xl text-[#FF4D6D]">[ Your Video Here 🎀 ]</p>
-             <p className="text-xs font-sans text-[#FF4D6D] opacity-60 mt-2">Replace with video1.mp4</p>
-          </div>
+        <div className="w-full h-full bg-black rounded-2xl overflow-hidden border-4 border-white shadow-inner relative">
+          <video
+            src="/attached_assets/video1_1785256220524.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+          />
         </div>
       </div>
 
