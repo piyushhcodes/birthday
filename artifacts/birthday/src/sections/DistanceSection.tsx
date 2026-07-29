@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 // CUSTOMIZE: Replace with your actual anniversary date
-const ANNIVERSARY_DATE = new Date('2024-01-01T00:00:00');
+const ANNIVERSARY_DATE = new Date('2026-01-03T00:00:00');
 
 export const DistanceSection = () => {
   const [timeTogether, setTimeTogether] = useState({
